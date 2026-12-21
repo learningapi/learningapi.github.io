@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Desk — Tutoring</title>
+<meta name="description" content="Tutoring in math, science, history and English.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 8h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H9V8zm14 0h-6a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H23V8z' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E">
+<style>
+/* Study Desk: the browser tab's home page, and the look the tutoring page (`--study`) shares. */
+
+:root {
+    --ink: #0f172a;
+    --dim: #5b6b7f;
+    --line: #dde5ee;
+    --page: #f6f9fb;
+    --card: #ffffff;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f1;
+    color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* ---- header ---- */
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 12px clamp(16px, 4vw, 44px);
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #fff;
+}
+
+.mark svg { width: 21px; height: 21px; fill: currentColor; }
+
+.subjects {
+    display: flex;
+    gap: 4px;
+    margin-right: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.subjects a {
+    padding: 7px 11px;
+    border-radius: 8px;
+    color: var(--dim);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.subjects a:hover, .subjects a:focus-visible {
+    background: var(--accent-soft);
+    color: var(--accent);
+    outline: none;
+}
+
+.address {
+    display: flex;
+    gap: 6px;
+    width: min(320px, 34vw);
+    margin-left: auto;
+}
+
+.address input {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+    font: 13.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.address input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.address button,
+.search button {
+    border: 0;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #fff;
+    font: 600 14px/1 inherit;
+    padding: 0 16px;
+    height: 36px;
+    cursor: pointer;
+}
+
+.address button:hover,
+.search button:hover { background: #0c5f59; }
+
+/* ---- hero ---- */
+
+main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(28px, 6vw, 64px) clamp(16px, 4vw, 32px) 48px;
+}
+
+.hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 4.4vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.hero p {
+    margin: 0 0 22px;
+    color: var(--dim);
+    font-size: 17px;
+}
+
+.search {
+    display: flex;
+    gap: 10px;
+    margin: 0 0 14px;
+}
+
+.field {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 54px;
+    padding: 0 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.field:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
+}
+
+.field svg { width: 22px; height: 22px; fill: #8296ab; flex: none; }
+
+.field input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    color: var(--ink);
+    font-size: 17px;
+}
+
+.search button {
+    height: 54px;
+    padding: 0 28px;
+    font-size: 16px;
+    border-radius: 14px;
+}
+
+.suggest {
+    color: var(--dim) !important;
+    font-size: 14.5px !important;
+    margin-bottom: 0 !important;
+}
+
+.suggest button {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--accent);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+/* ---- subjects ---- */
+
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 34px 0 40px;
+}
+
+.subject {
+    display: grid;
+    gap: 4px;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.subject:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.subject:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.subject .ico {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 6px;
+    border-radius: 11px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.ico.math { background: #e9f0ff; color: #1d4ed8; }
+.ico.science { background: #e8f7ee; color: #15803d; }
+.ico.history { background: #fdf1e1; color: #b45309; }
+.ico.english { background: #f3e9ff; color: #7e22ce; }
+
+.subject b { font-size: 16.5px; }
+
+.subject small { color: var(--dim); font-size: 13.5px; }
+
+/* ---- quick jumps ---- */
+
+.jump-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.jump-head h2 { margin: 0; font-size: 21px; letter-spacing: -0.01em; }
+
+.jump-head small { color: var(--dim); }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.card {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-decoration: none;
+    min-height: 132px;
+    transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.card:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.tag {
+    justify-self: start;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.card b { font-size: 16.5px; }
+
+.card small { color: var(--dim); font-size: 14px; line-height: 1.45; }
+
+/* ---- note and footer ---- */
+
+.note {
+    margin: 44px 0 0;
+    padding: 20px 22px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.note h2 { margin: 0 0 6px; font-size: 17px; }
+
+.note p { margin: 0; color: var(--dim); font-size: 14.5px; }
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    justify-content: space-between;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px clamp(16px, 4vw, 32px) 40px;
+    color: var(--dim);
+    font-size: 13.5px;
+    border-top: 1px solid var(--line);
+}
+
+footer a { color: var(--accent); }
+
+/* ---- z's horizon over the study page ---- */
+
+.launcher {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #0a0612;
+}
+
+/* The study page stays behind z's horizon in the same window: it keeps no scrollbar of its own. */
+html.launcher-open,
+html.launcher-open body { overflow: hidden; }
+
+/* The study page's subject tiles (study.html): a tile opens its own page, and that page says what the
+   subject covers and which courses start. */
+.tile { align-content: start; }
+.tile h2 { margin: 0; font-size: 16.5px; }
+.tile .go { margin-top: 8px; color: var(--accent); font-size: 13.5px; font-weight: 600; }
+.tile:hover .go,
+.tile:focus-visible .go { text-decoration: underline; text-underline-offset: 2px; }
+
+.crumb { display: flex; gap: 8px; margin: 0 0 18px; color: var(--dim); font-size: 14px; }
+.crumb a { color: var(--accent); text-decoration: none; }
+.crumb a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.learn, .courses { margin-top: 42px; }
+.learn h2, .courses h2 { margin: 0 0 14px; font-size: 22px; letter-spacing: -0.01em; }
+
+.topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.topics li {
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--dim);
+    font-size: 14.5px;
+}
+
+.topics b { display: block; margin-bottom: 2px; color: var(--ink); font-size: 15px; }
+
+.course-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+}
+
+.course {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.course h3 { margin: 0; font-size: 18px; }
+.course .meta { margin: 0; color: var(--dim); font-size: 13px; }
+.course p { margin: 0; color: var(--dim); font-size: 14.5px; }
+.course ul { margin: 2px 0 0; padding-left: 18px; color: var(--dim); font-size: 14px; }
+.course li + li { margin-top: 3px; }
+
+@media (max-width: 720px) {
+    .top { flex-wrap: wrap; gap: 10px; }
+    .subjects { order: 3; width: 100%; margin-right: 0; }
+    .address { width: 100%; margin-left: 0; order: 4; }
+    .search { flex-direction: column; }
+    .search button { height: 46px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M5 4h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H5V4zm14 0h-6a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H19V4z"/></svg>
+    </span>
+    <span>Study Desk</span>
+  </a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Everything you're studying, in one place.</h1>
+    <p>Tutoring in math, science, history and English. Pick a subject to see what you'll learn and the courses you'll start.</p>
+  </section>
+
+  <section class="subjects-grid" aria-label="Subjects">
+    <a class="subject tile" href="/math">
+      <span class="ico math" aria-hidden="true">∑</span>
+      <h2>Math</h2>
+      <small>Algebra, geometry, calculus</small>
+      <span class="go">What you'll learn →</span>
+    </a>
+    <a class="subject tile" href="/science">
+      <span class="ico science" aria-hidden="true">⚗</span>
+      <h2>Science</h2>
+      <small>Biology, chemistry, physics</small>
+      <span class="go">What you'll learn →</span>
+    </a>
+    <a class="subject tile" href="/history">
+      <span class="ico history" aria-hidden="true">🏛</span>
+      <h2>History</h2>
+      <small>World history and civics</small>
+      <span class="go">What you'll learn →</span>
+    </a>
+    <a class="subject tile" href="/english">
+      <span class="ico english" aria-hidden="true">✎</span>
+      <h2>English</h2>
+      <small>Reading, writing, grammar</small>
+      <span class="go">What you'll learn →</span>
+    </a>
+  </section>
+</main>
+
+<footer>
+  <span>Study Desk</span>
+</footer>
+
+</body>
+</html>
